@@ -1,0 +1,12 @@
+{
+  "type": "code",
+  "modid": "requirementlib",
+  "name": "RequirementLib",
+  "description": "Mod-presence conditions for JSON assets and advisory compatibility metadata for Vintage Story mods.",
+  "authors": ["CaptainCobbs"],
+  "version": "0.3.0",
+  "dependencies": { "game": "1.22.0" },
+  "side": "Universal",
+  "requiredOnClient": true,
+  "requiredOnServer": true
+}

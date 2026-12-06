@@ -1,0 +1,396 @@
+##############################
+# Global
+##############################
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+##############################
+# C# Files
+##############################
+
+[*.cs]
+
+##############################
+# General Style
+##############################
+
+# Explicit type declarations.
+csharp_style_var_for_built_in_types = false:warning
+csharp_style_var_when_type_is_apparent = false:warning
+csharp_style_var_elsewhere = false:warning
+
+# Explicit accessibility.
+dotnet_style_require_accessibility_modifiers = for_non_interface_members:warning
+
+# Prefer predefined types.
+dotnet_style_predefined_type_for_locals_parameters_members = true:warning
+dotnet_style_predefined_type_for_member_access = true:warning
+
+# Expression-bodied members.
+csharp_style_expression_bodied_methods = when_on_single_line:suggestion
+csharp_style_expression_bodied_constructors = when_on_single_line:suggestion
+csharp_style_expression_bodied_operators = when_on_single_line:suggestion
+csharp_style_expression_bodied_properties = when_on_single_line:suggestion
+csharp_style_expression_bodied_indexers = when_on_single_line:suggestion
+csharp_style_expression_bodied_accessors = when_on_single_line:suggestion
+csharp_style_expression_bodied_lambdas = true:suggestion
+csharp_style_expression_bodied_local_functions = when_on_single_line:suggestion
+
+# Braces.
+csharp_prefer_braces = true:warning
+
+# Pattern matching.
+csharp_style_prefer_pattern_matching = true:warning
+csharp_style_pattern_matching_over_is_with_cast = true:warning
+csharp_style_pattern_matching_over_as_with_null_check = true:warning
+
+# Null handling.
+dotnet_style_coalesce_expression = true:warning
+dotnet_style_null_propagation = true:warning
+dotnet_style_coalesce_assignment = true:warning
+dotnet_style_prefer_is_null_check_over_reference_equality_method = true:warning
+
+# Conditional expressions.
+dotnet_style_prefer_conditional_expression_over_assignment = true:suggestion
+dotnet_style_prefer_conditional_expression_over_return = true:suggestion
+
+# Switch expressions.
+csharp_style_prefer_switch_expression = true:warning
+
+# Collection expressions and initializers.
+dotnet_style_collection_initializer = true:suggestion
+dotnet_style_prefer_collection_expression = when_types_loosely_match:suggestion
+
+# Target-typed new.
+csharp_style_implicit_object_creation_when_type_is_apparent = true:suggestion
+
+# String interpolation.
+dotnet_style_prefer_simplified_interpolation = true:suggestion
+
+# nameof.
+dotnet_style_prefer_nameof_expression = true:warning
+
+# Tuple names.
+dotnet_style_prefer_inferred_tuple_names = true:suggestion
+
+# Static local functions.
+csharp_prefer_static_local_function = true:suggestion
+
+# Do not suggest primary constructors.
+dotnet_diagnostic.IDE0290.severity = none
+
+##############################
+# Naming Conventions
+##############################
+
+# Constants: ALL_CAPS_WITH_UNDERSCORES
+dotnet_naming_rule.constants_all_caps.severity = warning
+dotnet_naming_rule.constants_all_caps.symbols = constants
+dotnet_naming_rule.constants_all_caps.style = all_caps
+
+dotnet_naming_symbols.constants.applicable_kinds = field
+dotnet_naming_symbols.constants.required_modifiers = const
+
+dotnet_naming_style.all_caps.capitalization = all_upper
+dotnet_naming_style.all_caps.word_separator = _
+
+# Private and protected fields/properties: _camelCase
+dotnet_naming_rule.private_members_underscore.severity = warning
+dotnet_naming_rule.private_members_underscore.symbols = private_members
+dotnet_naming_rule.private_members_underscore.style = underscore_camel_case
+
+dotnet_naming_symbols.private_members.applicable_kinds = field, property
+dotnet_naming_symbols.private_members.applicable_accessibilities = private, protected
+
+dotnet_naming_style.underscore_camel_case.capitalization = camel_case
+dotnet_naming_style.underscore_camel_case.required_prefix = _
+
+# Public and internal fields/properties: PascalCase
+dotnet_naming_rule.public_internal_members_pascal.severity = warning
+dotnet_naming_rule.public_internal_members_pascal.symbols = public_internal_members
+dotnet_naming_rule.public_internal_members_pascal.style = pascal_case
+
+dotnet_naming_symbols.public_internal_members.applicable_kinds = field, property
+dotnet_naming_symbols.public_internal_members.applicable_accessibilities = public, internal
+
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+# Types and methods: PascalCase
+dotnet_naming_rule.types_and_methods_pascal.severity = warning
+dotnet_naming_rule.types_and_methods_pascal.symbols = types_and_methods
+dotnet_naming_rule.types_and_methods_pascal.style = pascal_case
+
+dotnet_naming_symbols.types_and_methods.applicable_kinds = class, struct, interface, enum, delegate, method
+
+# Interfaces must start with I.
+dotnet_naming_rule.interfaces_i_prefix.severity = warning
+dotnet_naming_rule.interfaces_i_prefix.symbols = interfaces
+dotnet_naming_rule.interfaces_i_prefix.style = interface_prefix
+
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+
+dotnet_naming_style.interface_prefix.capitalization = pascal_case
+dotnet_naming_style.interface_prefix.required_prefix = I
+
+# Parameters and local variables: camelCase
+dotnet_naming_rule.parameters_locals_camel.severity = warning
+dotnet_naming_rule.parameters_locals_camel.symbols = parameters_locals
+dotnet_naming_rule.parameters_locals_camel.style = camel_case
+
+dotnet_naming_symbols.parameters_locals.applicable_kinds = parameter, local
+
+dotnet_naming_style.camel_case.capitalization = camel_case
+
+##############################
+# Class and Struct Design
+##############################
+
+# Prefer readonly fields.
+dotnet_style_readonly_field = true:warning
+
+# Readonly struct members.
+dotnet_diagnostic.IDE0251.severity = suggestion
+
+# Readonly structs where appropriate.
+dotnet_diagnostic.IDE0250.severity = warning
+
+# Seal internal classes where possible.
+dotnet_diagnostic.CA1852.severity = warning
+
+# Prefer static members where appropriate.
+dotnet_diagnostic.CA1822.severity = warning
+
+# Avoid unnecessary public APIs.
+dotnet_diagnostic.CA1515.severity = warning
+
+##############################
+# Code Organization
+##############################
+
+# Prefer namespace blocks over file-scoped namespaces.
+csharp_style_namespace_declarations = block_scoped:warning
+
+# System namespaces first.
+dotnet_sort_system_directives_first = true
+
+# Separate using directive groups.
+dotnet_separate_import_directive_groups = true
+
+# Remove unnecessary using directives.
+dotnet_diagnostic.IDE0005.severity = warning
+
+# Simplify names.
+dotnet_diagnostic.IDE0001.severity = suggestion
+dotnet_diagnostic.IDE0002.severity = suggestion
+
+# Modifier ordering.
+csharp_preferred_modifier_order = public,private,protected,internal,static,extern,new,virtual,abstract,sealed,override,readonly,unsafe,volatile,async:warning
+
+# Explicit accessibility.
+dotnet_diagnostic.IDE0040.severity = warning
+
+##############################
+# Formatting
+##############################
+
+# Indentation.
+csharp_indent_switch_labels = true
+csharp_indent_case_contents = true
+csharp_indent_case_contents_when_block = false
+
+# Opening braces on their own lines.
+csharp_new_line_before_open_brace = all
+
+# Control flow.
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+
+# Initializers.
+csharp_new_line_before_members_in_object_initializers = true
+csharp_new_line_before_members_in_anonymous_types = true
+
+# Query expressions.
+csharp_new_line_between_query_expression_clauses = true
+
+# Spacing.
+csharp_space_after_cast = false
+csharp_space_after_keywords_in_control_flow_statements = true
+csharp_space_after_comma = true
+csharp_space_after_dot = false
+csharp_space_after_semicolon_in_for_statement = true
+csharp_space_around_binary_operators = before_and_after
+csharp_space_before_comma = false
+csharp_space_before_dot = false
+csharp_space_before_open_square_brackets = false
+csharp_space_before_semicolon_in_for_statement = false
+csharp_space_between_method_call_name_and_opening_parenthesis = false
+csharp_space_between_method_declaration_name_and_open_parenthesis = false
+csharp_space_between_parentheses = false
+
+# Formatting diagnostics.
+dotnet_diagnostic.IDE0055.severity = warning
+
+##############################
+# Safety and Error Handling
+##############################
+
+# Validate public method arguments.
+dotnet_diagnostic.CA1062.severity = warning
+
+# Use specific exception types.
+dotnet_diagnostic.CA2201.severity = warning
+
+# Correct exception argument names.
+dotnet_diagnostic.CA2208.severity = warning
+
+# Preserve original stack traces.
+dotnet_diagnostic.CA2200.severity = warning
+
+# Dispose owned IDisposable objects.
+dotnet_diagnostic.CA2000.severity = warning
+dotnet_diagnostic.CA2213.severity = warning
+
+# Avoid ignored return values.
+dotnet_diagnostic.CA1806.severity = warning
+
+# Specialized argument validation helpers.
+dotnet_diagnostic.CA1512.severity = suggestion
+dotnet_diagnostic.CA1513.severity = suggestion
+
+# Nullable reference type diagnostics.
+dotnet_diagnostic.CS8600.severity = warning
+dotnet_diagnostic.CS8601.severity = warning
+dotnet_diagnostic.CS8602.severity = warning
+dotnet_diagnostic.CS8603.severity = warning
+dotnet_diagnostic.CS8604.severity = warning
+dotnet_diagnostic.CS8618.severity = warning
+dotnet_diagnostic.CS8625.severity = warning
+dotnet_diagnostic.CS8629.severity = warning
+dotnet_diagnostic.CS8634.severity = warning
+dotnet_diagnostic.CS8762.severity = warning
+
+##############################
+# Performance
+##############################
+
+# Avoid unnecessary allocations.
+dotnet_diagnostic.CA1825.severity = warning
+dotnet_diagnostic.CA1826.severity = warning
+dotnet_diagnostic.CA1827.severity = warning
+dotnet_diagnostic.CA1829.severity = warning
+
+# Avoid multiple enumeration.
+dotnet_diagnostic.CA1851.severity = warning
+
+# Efficient string operations.
+dotnet_diagnostic.CA1845.severity = suggestion
+dotnet_diagnostic.CA1846.severity = suggestion
+
+# Efficient logging.
+dotnet_diagnostic.CA1848.severity = suggestion
+
+# Prefer concrete types where appropriate.
+dotnet_diagnostic.CA1859.severity = suggestion
+
+##############################
+# Async
+##############################
+
+# Avoid async void except for event handlers.
+dotnet_diagnostic.VSTHRD100.severity = warning
+
+# Avoid synchronous blocking on async operations.
+dotnet_diagnostic.VSTHRD002.severity = warning
+
+# ConfigureAwait(false) in library code.
+dotnet_diagnostic.CA2007.severity = warning
+
+# Observe ValueTask instances.
+dotnet_diagnostic.CA2012.severity = warning
+
+# Forward cancellation tokens.
+dotnet_diagnostic.CA2016.severity = warning
+
+##############################
+# Language Conventions
+##############################
+
+# Simplified boolean expressions.
+dotnet_diagnostic.IDE0075.severity = suggestion
+
+# Simplified interpolation.
+dotnet_diagnostic.IDE0071.severity = suggestion
+
+# Collection expressions.
+dotnet_diagnostic.IDE0300.severity = suggestion
+dotnet_diagnostic.IDE0301.severity = suggestion
+dotnet_diagnostic.IDE0302.severity = suggestion
+dotnet_diagnostic.IDE0303.severity = suggestion
+dotnet_diagnostic.IDE0304.severity = suggestion
+
+# Target-typed new.
+dotnet_diagnostic.IDE0090.severity = suggestion
+
+# nameof.
+dotnet_diagnostic.IDE0082.severity = warning
+
+# Modern C# patterns.
+dotnet_diagnostic.IDE0019.severity = suggestion
+dotnet_diagnostic.IDE0020.severity = suggestion
+dotnet_diagnostic.IDE0021.severity = suggestion
+
+# Unnecessary casts.
+dotnet_diagnostic.IDE0004.severity = warning
+
+##############################
+# Using Statements
+##############################
+
+# Prefer traditional using blocks.
+csharp_prefer_simple_using_statement = false:suggestion
+
+# Do not suggest using declarations.
+dotnet_diagnostic.IDE0063.severity = none
+
+##############################
+# Documentation
+##############################
+
+# Public API documentation.
+dotnet_diagnostic.CS1591.severity = suggestion
+
+##############################
+# Miscellaneous
+##############################
+
+# Unused parameters.
+dotnet_diagnostic.IDE0060.severity = suggestion
+
+# Unused private members.
+dotnet_diagnostic.IDE0051.severity = warning
+dotnet_diagnostic.IDE0052.severity = warning
+
+# Unnecessary assignments.
+dotnet_diagnostic.IDE0059.severity = warning
+
+# Simplified member access.
+dotnet_diagnostic.IDE0003.severity = suggestion
+dotnet_diagnostic.IDE0009.severity = suggestion
+
+##############################
+# Other Files
+##############################
+
+[*.{json,yml,yaml,xml,config,props,targets}]
+indent_style = space
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false

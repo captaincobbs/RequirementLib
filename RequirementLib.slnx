@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="RequirementLib.CompatibilityRunner/RequirementLib.CompatibilityRunner.csproj" />
+  <Project Path="RequirementLib.CompatibilityProbe/RequirementLib.CompatibilityProbe.csproj" />
+  <Project Path="RequirementLib.Tests/RequirementLib.Tests.csproj" />
+  <Project Path="RequirementLib/RequirementLib.csproj" />
+  <Project Path="RequirementLib.Starter/RequirementLibStarter.csproj" />
+</Solution>
