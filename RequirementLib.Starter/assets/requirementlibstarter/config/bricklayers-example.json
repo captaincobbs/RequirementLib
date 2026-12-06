@@ -1,0 +1,6 @@
+{
+  "requiresMods": {
+    "allOf": ["example"]
+  },
+  "exampleEnabled": true
+}
