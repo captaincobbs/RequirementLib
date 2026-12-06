@@ -17,7 +17,7 @@ namespace RequirementLib
 
         private const string HARMONY_OWNER = "requirementlib.translations";
         private static readonly Lock _patchLock = new();
-        private static readonly ConditionalWeakTable<IAssetManager, Context> _contexts = [];
+        private static readonly ConditionalWeakTable<IAssetManager, Context> _contexts = new();
         private static int _users;
 
         internal static void Register(ICoreAPI api, ModRequirements requirements)
@@ -26,7 +26,7 @@ namespace RequirementLib
             {
                 if (_users == 0)
                 {
-                    // The translation service reads origins directly before AssetsLoaded
+                    // The translation service reads from origins directly before AssetsLoaded.
                     MethodInfo target = AccessTools.Method(typeof(TranslationService), "<Load>b__18_0", [typeof(IAssetOrigin)])
                         ?? throw new InvalidOperationException("RequirementLib could not locate the Vintage Story translation asset loader.");
                     MethodInfo postfix = AccessTools.Method(typeof(TranslationRequirements), nameof(FilterTranslations));
