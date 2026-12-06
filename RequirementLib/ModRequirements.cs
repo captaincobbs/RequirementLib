@@ -184,6 +184,9 @@ namespace RequirementLib
             return keepRoot;
         }
 
+        /// <summary>Checks a requirement value directly, passing null returns true.</summary>
+        public bool Matches(JToken? requirement) => requirement is null || ExplainRequirement(requirement).Passed;
+
         private RequirementExplanation ExplainRequirement(JToken requirement)
         {
             RequirementGroupExplanation[] groups = requirement switch

@@ -9,6 +9,8 @@ namespace RequirementLib
     public sealed class RequirementLibModSystem : ModSystem
     {
         private readonly Dictionary<string, ModCompatibilityMetadata> _metadata = new(StringComparer.Ordinal);
+        private readonly List<(string Path, string? Domain)> _deferredAssets = [];
+        private bool _assetFilteringStarted;
         private ModRequirements? _requirements;
         private ICoreAPI? _translationApi;
         private IntegrationRegistry? _integrations;
@@ -38,6 +40,8 @@ namespace RequirementLib
             _integrations?.Close();
             _integrations = null;
             _content = null;
+            _deferredAssets.Clear();
+            _assetFilteringStarted = false;
             if (_translationApi is { } api)
             {
                 TranslationRequirements.Unregister(api);
@@ -75,6 +79,19 @@ namespace RequirementLib
             }
         }
 
+        /// <summary>Leaves selected JSON files for a custom loader to check. Call this from Start.</summary>
+        /// <remarks>Use a trailing slash for a folder. Omit the domain to match the path in every mod.</remarks>
+        public void DeferAssetFiltering(string path, string? domain = null)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(path);
+            if (_assetFilteringStarted)
+            {
+                throw new InvalidOperationException("Register custom JSON loaders before RequirementLib starts filtering assets.");
+            }
+
+            _deferredAssets.Add((path, domain));
+        }
+
         public ModCompatibilityMetadata GetMetadata(string modId)
         {
             ArgumentException.ThrowIfNullOrWhiteSpace(modId);
@@ -85,8 +102,13 @@ namespace RequirementLib
         public override void AssetsLoaded(ICoreAPI api)
         {
             ArgumentNullException.ThrowIfNull(api);
-            AssetRequirementFilter.Apply(api, Requirements, patchFiles: false);
+            _assetFilteringStarted = true;
+            AssetRequirementFilter.Apply(api, Requirements, patchFiles: false, IsAssetFilteringDeferred);
         }
+
+        internal bool IsAssetFilteringDeferred(AssetLocation location) => _deferredAssets.Any(rule =>
+            (rule.Domain is null || location.Domain.Equals(rule.Domain, StringComparison.Ordinal))
+            && (rule.Path.EndsWith('/') ? location.Path.StartsWith(rule.Path, StringComparison.Ordinal) : location.Path.Equals(rule.Path, StringComparison.Ordinal)));
     }
 
     public sealed class PatchRequirementModSystem : ModSystem

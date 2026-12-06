@@ -18,7 +18,7 @@ namespace RequirementLib
             DuplicatePropertyNameHandling = DuplicatePropertyNameHandling.Error
         };
 
-        internal static void Apply(ICoreAPI api, ModRequirements requirements, bool patchFiles)
+        internal static void Apply(ICoreAPI api, ModRequirements requirements, bool patchFiles, Predicate<AssetLocation>? isDeferred = null)
         {
             IAssetManager assets = api.Assets;
             List<AssetLocation> disabledAssets = [];
@@ -26,7 +26,8 @@ namespace RequirementLib
             foreach ((AssetLocation location, IAsset asset) in assets.AllAssets)
             {
                 if (!location.Path.EndsWith(".json", StringComparison.OrdinalIgnoreCase)
-                    || location.Path.StartsWith("patches/", StringComparison.Ordinal) != patchFiles)
+                    || location.Path.StartsWith("patches/", StringComparison.Ordinal) != patchFiles
+                    || isDeferred?.Invoke(location) == true)
                 {
                     continue;
                 }
