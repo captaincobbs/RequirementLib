@@ -141,78 +141,8 @@ namespace CakeBuild
         }
     }
 
-    [TaskName("PackageStarter")]
-    [IsDependentOn(typeof(BuildTask))]
-    public sealed class PackageStarterTask : FrostingTask<BuildContext>
-    {
-        private const string StarterProject = "../RequirementLib.Starter";
-        private const string ArchiveRoot = "RequirementLib-Starter";
-        private const string ModInfo = "modinfo.json";
-
-        public override void Run(BuildContext context)
-        {
-            string modInfoPath = Path.Combine(StarterProject, ModInfo);
-            JObject starterMetadata = JObject.Parse(File.ReadAllText(modInfoPath));
-            if (starterMetadata["dependencies"] is not JObject dependencies)
-            {
-                throw new InvalidDataException($"{modInfoPath} is missing its dependencies object.");
-            }
-
-            dependencies["requirementlib"] = context.Version;
-            string builtLibrary = $"../{BuildContext.ProjectName}/bin/{context.BuildConfiguration}/publish/RequirementLib.dll";
-            string releases = Path.GetFullPath("../Releases");
-            Directory.CreateDirectory(releases);
-            string destination = Path.Combine(releases, ArchiveRoot + ".zip");
-            string temporary = Path.Combine(releases, $".{Guid.NewGuid():N}.zip");
-            try
-            {
-                using (ZipArchive archive = ZipFile.Open(temporary, ZipArchiveMode.Create))
-                {
-                    foreach (string file in Directory.EnumerateFiles(StarterProject))
-                    {
-                        if (Path.GetFileName(file) != ModInfo)
-                        {
-                            AddSource(archive, file);
-                        }
-                    }
-
-                    foreach (string folder in new[] { "assets", "Properties", ".template.config" })
-                    {
-                        foreach (string file in Directory.EnumerateFiles(Path.Combine(StarterProject, folder), "*", SearchOption.AllDirectories))
-                        {
-                            AddSource(archive, file);
-                        }
-                    }
-
-                    archive.CreateEntryFromFile(builtLibrary, $"{ArchiveRoot}/references/RequirementLib.dll");
-                    using (StreamWriter writer = new(archive.CreateEntry($"{ArchiveRoot}/{ModInfo}").Open()))
-                    {
-                        writer.WriteLine(starterMetadata.ToString(Formatting.Indented));
-                    }
-                }
-
-                File.Move(temporary, destination, overwrite: true);
-                context.Log.Information($"Packaged {destination}");
-            }
-            finally
-            {
-                if (File.Exists(temporary))
-                {
-                    File.Delete(temporary);
-                }
-            }
-        }
-
-        private static void AddSource(ZipArchive archive, string file)
-        {
-            string relative = Path.GetRelativePath(StarterProject, file).Replace(Path.DirectorySeparatorChar, '/');
-            archive.CreateEntryFromFile(file, $"{ArchiveRoot}/{relative}");
-        }
-    }
-
     [TaskName("Default")]
     [IsDependentOn(typeof(PackageTask))]
-    [IsDependentOn(typeof(PackageStarterTask))]
     public class DefaultTask : FrostingTask
     {
     }

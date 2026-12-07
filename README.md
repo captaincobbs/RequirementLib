@@ -40,7 +40,7 @@ For a first check, restart Vintage Story with Bricklayers enabled and again with
 
 Get `RequirementLib-Starter.zip` alongside the mod ZIP for the same RequirementLib release. Extract it and open `RequirementLibStarter.csproj` in Visual Studio to get started. The ZIP includes the compile-time RequirementLib DLL, the dependency declaration, and an example `ModSystem`. Install the RequirementLib mod ZIP separately in Vintage Story to run your project.
 
-The repository includes the [starter project](RequirementLib.Starter/) and its setup instructions. To regenerate the download after editing it, run `./build.ps1 --target=PackageStarter` in PowerShell or `bash ./build.sh --target=PackageStarter` in Bash. The regular release build also writes it to `Releases/RequirementLib-Starter.zip`. Both commands package the current DLL and set the matching dependency version automatically.
+The [starter-project branch](https://github.com/captaincobbs/RequirementLib/tree/starter-project) contains the standalone starter and its setup instructions. Maintain its files on that branch and update its DLL reference and dependency declaration together when updating RequirementLib.
 
 ## Conditional JSON assets
 
