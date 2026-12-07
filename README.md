@@ -1,3 +1,5 @@
+If you find a bug and are willing to contribute, feel free to open a pull request! Always happy to have contributors.
+
 # RequirementLib
 
 RequirementLib lets your Vintage Story mod add recipes, items, blocks, and patches when another mod is enabled. If a recipe uses an ingredient from another mod, put the condition on that recipe so players without the other mod can still use the rest of yours. JSON-only mods can do this without writing C#.
