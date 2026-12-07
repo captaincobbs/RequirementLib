@@ -3,13 +3,15 @@
   "modid": "requirementlibstarter",
   "name": "RequirementLibStarter",
   "description": "A Vintage Story mod built with RequirementLib.",
-  "authors": ["Your Name"],
+  "authors": [
+    "Your Name"
+  ],
   "version": "0.1.0",
   "side": "Universal",
   "requiredOnClient": true,
   "requiredOnServer": true,
   "dependencies": {
-    "game": "1.22.0",
-    "requirementlib": "0.3.0"
+    "game": "1.22.7",
+    "requirementlib": "0.4.0"
   }
 }

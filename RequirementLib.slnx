@@ -1,9 +1,4 @@
 <Solution>
-  <Folder Name="/Solution Items/">
-    <File Path=".gitignore" />
-    <Project Path="RequirementLib.CompatibilityRunner/Probe/CompatibilityProbe.csproj" />
-    <Project Path="RequirementLib.CompatibilityRunner/Runner/CompatibilityRunner.csproj" />
-  </Folder>
-  <Project Path="CakeBuild/CakeBuild.csproj" />
-  <Project Path="RequirementLib/RequirementLib.csproj" />
+  <Folder Name="/Solution Items/" />
+  <Project Path="RequirementLibStarter.csproj" />
 </Solution>
