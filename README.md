@@ -26,8 +26,8 @@ The starter includes a `ModSystem` that uses RequirementLib's optional integrati
 
 The reference at `references/RequirementLib.dll` stays out of your mod ZIP. When updating RequirementLib, replace the reference from the corresponding release and update the dependency version in `modinfo.json`.
 
-## Maintain the template in the RequirementLib repository
+## Maintain the starter branch
 
-On the RequirementLib repository's `main` branch, edit the source project in `RequirementLib.Starter/`. It uses a project reference to RequirementLib when built beside it.
+The starter lives on the `starter-project` branch. GitHub creates the download ZIP from that branch's committed files. When updating the starter for a new RequirementLib release, refresh `references/RequirementLib.dll` and the corresponding dependency version in `modinfo.json` together, then commit those changes on this branch.
 
-From the repository root, run `./build.ps1 --target=PackageStarter` or `bash ./build.sh --target=PackageStarter` to regenerate `Releases/RequirementLib-Starter.zip`. The regular release build also creates the starter ZIP. The package contains the built RequirementLib reference and uses the version from RequirementLib's current `modinfo.json`.
+Use the `PackageMod` command above to build an installable ZIP for your mod.
