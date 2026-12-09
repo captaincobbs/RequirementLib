@@ -17,7 +17,7 @@ namespace RequirementLib
 
         private const string HARMONY_OWNER = "requirementlib.translations";
         private static readonly Lock _patchLock = new();
-        private static readonly ConditionalWeakTable<IAssetManager, Context> _contexts = new();
+        private static readonly ConditionalWeakTable<IAssetManager, Context> _contexts = [];
         private static int _users;
 
         internal static void Register(ICoreAPI api, ModRequirements requirements)
